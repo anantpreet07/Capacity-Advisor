@@ -100,31 +100,3 @@
 ![Screenshot 2025-03-13 012612](https://github.com/user-attachments/assets/89d2055c-3e80-49e0-8f4a-274e01014679)
 
 ![Screenshot 2025-03-13 012538](https://github.com/user-attachments/assets/fdb0e846-2c4b-445e-9de3-39e5ce9a284d)
-
----
-
-## Problem Faced
-
-### **Problem in creating kafka topic**:
-
-![Screenshot 2025-03-17 231042](https://github.com/user-attachments/assets/40cf636c-d399-4cb5-b05d-ae0919581d59)
-
-#### **Trouble shoot**:
-- Kafka topic creation issue was encountered because of insufficient memory. Therefore, we fixed it by adding swap space. Since Kafka needs more memory, we created a 2GB swap file:
-  - **Create a 2GB swap file**:
-       - sudo fallocate -l 2G /swapfile
-  - **Set the correct permissions**:
-       - sudo chmod 600 /swapfile
-  - **Set up the swap space**:
-       - sudo mkswap /swapfile
-  - **Enable the swap**:
-       - sudo swapon /swapfile
-#### **Output achieved after Troubleshoot**:
-
-![Screenshot 2025-03-17 224012](https://github.com/user-attachments/assets/87402548-6fec-4f4e-a4c1-54afcc185ddd)
-
-#### **Note**:
-   - **Change the timeout settings of the Zoopkeeper**:
-       - change Zoopkeeper timeout settings from 0 to any arbitrary higher number(seconds) to avoid server timeout settings.
-   - **Avoid using 9092 port**:
-       - it might be blocked sometimes.
